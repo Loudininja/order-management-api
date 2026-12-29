@@ -16,6 +16,7 @@ internal sealed class ExceptionHandler(IProblemDetailsService problems) : IExcep
             OrderNotFoundException => StatusCodes.Status404NotFound,
             InvalidOrderStateException or ConcurrentUpdateException => StatusCodes.Status409Conflict,
             DomainException => StatusCodes.Status400BadRequest,
+            BadHttpRequestException badRequest => badRequest.StatusCode,
             _ => null,
         };
         if (status is null)
